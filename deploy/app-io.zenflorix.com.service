@@ -1,0 +1,16 @@
+[Unit]
+Description=Zenflorix dynamic site (io.zenflorix.com)
+After=network.target
+
+[Service]
+User=app_io_zenflorix_com
+WorkingDirectory=/srv/io.zenflorix.com/app
+EnvironmentFile=/srv/io.zenflorix.com/app.env
+ExecStart=/usr/bin/python3 /srv/io.zenflorix.com/app/server/app.py
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/srv/io.zenflorix.com/data
+
+[Install]
+WantedBy=multi-user.target
