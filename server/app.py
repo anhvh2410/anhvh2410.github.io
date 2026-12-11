@@ -126,7 +126,7 @@ def banner_html():
 def blog_index():
     rows = q("SELECT slug,title,summary,published,cover,cover_alt FROM posts WHERE status='published' ORDER BY published DESC")
     def card(r):
-        img = f'<img src="{html.escape(r["cover"])}" alt="{html.escape(r["cover_alt"] or r["title"])}" loading="lazy">' if r["cover"] else ""
+        img = f'<img src="{html.escape(r["cover"])}" alt="{html.escape(r["cover_alt"] or r["title"])}" loading="lazy" onerror="this.remove()">' if r["cover"] else ""
         return (f'<a class="post-card" href="/blog/{r["slug"]}/">{img}<div class="pc-body"><h2>{html.escape(r["title"])}</h2>'
                 f'<p>{html.escape(r["summary"])}</p><span class="muted">{html.escape(r["published"][:10])}</span></div></a>')
     items = "".join(card(r) for r in rows) or "<p>Chưa có bài viết.</p>"
@@ -141,7 +141,7 @@ def blog_post(slug):
         "author": {"@type": "Organization", "name": "Zenflorix"}, "mainEntityOfPage": f"{SITE}/blog/{slug}/", **({"image": (r["cover"] if r["cover"].startswith("https://") else SITE + r["cover"])} if r["cover"] else {})}, ensure_ascii=False) + "</script>"
     cover = ""
     if r["cover"]:
-        cover = f'<figure class="post-cover"><img src="{html.escape(r["cover"])}" alt="{html.escape(r["cover_alt"] or r["title"])}"></figure>'
+        cover = f'<figure class="post-cover"><img src="{html.escape(r["cover"])}" alt="{html.escape(r["cover_alt"] or r["title"])}" onerror="this.parentNode.remove()"></figure>'
     inner = (f'<section class="legal"><div class="wrap"><article class="legal-doc"><span class="kicker">Blog</span><h1>{html.escape(r["title"])}</h1>'
              f'<p class="muted updated">{html.escape(r["published"][:10])}</p>{cover}{md(r["body"])}</article></div></section>')
     img = (r["cover"] if r["cover"].startswith("https://") else SITE + r["cover"]) if r["cover"] else ""
@@ -239,8 +239,13 @@ class H(BaseHTTPRequestHandler):
         if f.suffix == ".html":
             b = banner_html()
             if b: data = re.sub(rb"(<body[^>]*>)", lambda m: m.group(1) + b.encode(), data, count=1)
-        cache = "no-cache" if f.suffix == ".html" else "public, max-age=3600"
-        self.send(200, data, ct, {"Cache-Control": cache})
+        import hashlib
+        etag = '"' + hashlib.sha1(data).hexdigest()[:16] + '"'
+        if f.suffix != ".html" and self.headers.get("If-None-Match") == etag:
+            return self.send(304, b"", ct, {"ETag": etag, "Cache-Control": "no-cache"})
+        # html/css/js luôn kiểm tra lại (ETag), tránh trình duyệt giữ CSS cũ sau khi deploy
+        cache = "no-cache" if f.suffix in (".html", ".css", ".js") else "public, max-age=3600"
+        self.send(200, data, ct, {"Cache-Control": cache, "ETag": etag})
 
     def upload_file(self, path):
         name = path[len("/uploads/"):]
