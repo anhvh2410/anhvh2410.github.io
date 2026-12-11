@@ -173,6 +173,10 @@ class H(BaseHTTPRequestHandler):
         p = urlparse(self.path); path = p.path
         try:
             if path == "/healthz": return self.send(200, {"ok": True})
+            if path == "/api/posts":
+                lim = min(max(int((parse_qs(p.query).get("limit") or ["10"])[0]), 1), 50)
+                rows = q("SELECT slug,title,summary,published FROM posts WHERE status='published' ORDER BY published DESC LIMIT ?", (lim,))
+                return self.send(200, [dict(r) for r in rows], extra={"Cache-Control": "public, max-age=60"})
             if path == "/sitemap.xml": return self.send(200, sitemap(), "application/xml; charset=utf-8")
             if path in ("/blog", "/blog/"): return self.send(200, blog_index(), "text/html; charset=utf-8")
             m = re.fullmatch(r"/blog/([a-z0-9-]+)/?", path)
