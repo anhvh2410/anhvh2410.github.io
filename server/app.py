@@ -102,17 +102,21 @@ HEAD = """<!doctype html><html lang="vi"><head><meta charset="utf-8">
 {ld}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=League+Spartan:wght@800&display=swap">
-<link rel="stylesheet" href="/style.css"></head><body>
+<link rel="stylesheet" href="/style.css?v={cssv}"></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/" aria-label="Zenflorix, về trang chủ">Zenflorix<span class="dot">.</span></a>
 <nav class="links" aria-label="Điều hướng chính"><a href="/">Trang chủ</a><a href="/dich-vu/">Dịch vụ</a><a href="/quy-trinh/">Quy trình</a><a href="/blog/" class="active">Blog</a><a href="/hoi-dap/">Hỏi đáp</a></nav>
 <a class="btn btn-brand btn-sm" href="/lien-he/">NHẬN BÁO GIÁ</a></div></header><main id="top">"""
 FOOT = """</main><footer><div class="wrap"><span class="logo">Zenflorix<span class="dot">.</span></span>
 <span>© 2026 Zenflorix · <a href="/dich-vu/">Dịch vụ</a> · <a href="/quy-trinh/">Quy trình</a> · <a href="/blog/">Blog</a> · <a href="/hoi-dap/">Hỏi đáp</a> · <a href="/lien-he/">Liên hệ</a> · <a href="/chinh-sach-quyen-rieng-tu/">Quyền riêng tư</a> · <a href="/dieu-khoan-dich-vu/">Điều khoản</a> · <a href="/xoa-du-lieu/">Xóa dữ liệu</a></span></div></footer></body></html>"""
 
+def css_version():
+    try: return str(int((ROOT / "style.css").stat().st_mtime))
+    except OSError: return "0"
+
 def page(title, desc, path, inner, ld="", ogtype="website", image=""):
     e = html.escape
     h = HEAD
-    for k, v in {"title": e(title), "desc": e(desc), "url": SITE + path, "site": SITE, "ld": ld, "ogtype": ogtype, "image": image or SITE + "/zenflorix-logo.png"}.items():
+    for k, v in {"title": e(title), "desc": e(desc), "url": SITE + path, "site": SITE, "ld": ld, "ogtype": ogtype, "image": image or SITE + "/zenflorix-logo.png", "cssv": css_version()}.items():
         h = h.replace("{" + k + "}", v)
     return h + inner + FOOT
 
