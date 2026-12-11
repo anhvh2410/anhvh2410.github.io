@@ -22,7 +22,7 @@ Chạy trên VPS đang host io.zenflorix.com, sau khi đã merge và `sudo deplo
    sudo systemctl daemon-reload && sudo systemctl enable --now app-io.zenflorix.com
    curl -s http://127.0.0.1:8080/healthz
    ```
-4. Sửa nginx của io.zenflorix.com theo `deploy/nginx-proxy.conf`, rồi `sudo nginx -t && sudo systemctl reload nginx`.
+4. Sửa nginx của io.zenflorix.com theo `deploy/nginx-proxy.conf`, (gồm cả khối `location ^~ /uploads/` để ảnh tải lên hiện được), rồi `sudo nginx -t && sudo systemctl reload nginx`.
 5. Từ giờ `sudo deploy io.zenflorix.com` sẽ khởi động lại service (vì đã có service `app-io.zenflorix.com`). Nếu script không restart, chạy thêm `sudo systemctl restart app-io.zenflorix.com`.
 
 Dữ liệu (bài viết, khách để lại thông tin, cài đặt) nằm ở `/srv/io.zenflorix.com/data/site.db`; nên sao lưu file này.
