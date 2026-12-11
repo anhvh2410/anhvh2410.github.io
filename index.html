@@ -44,6 +44,7 @@
       <a href="/" class="active" aria-current="page">Trang chủ</a>
       <a href="/dich-vu/">Dịch vụ</a>
       <a href="/quy-trinh/">Quy trình</a>
+      <a href="/blog/">Blog</a>
       <a href="/hoi-dap/">Hỏi đáp</a>
     </nav>
     <a class="btn btn-brand btn-sm" href="/lien-he/">NHẬN BÁO GIÁ</a>
@@ -137,12 +138,35 @@
       </div>
     </div>
   </section>
+  <section id="latest-posts" aria-labelledby="bai-moi-h" hidden>
+    <div class="wrap">
+      <div class="head-row">
+        <h2 id="bai-moi-h" class="big"><span class="o">Bài viết</span><br>mới nhất</h2>
+        <p>Kinh nghiệm làm công cụ nội bộ, tự động hóa và AI cho doanh nghiệp nhỏ.</p>
+      </div>
+      <div class="svc-more" id="latest-posts-list"></div>
+      <p style="margin-top:20px"><a href="/blog/">Xem tất cả bài viết →</a></p>
+    </div>
+  </section>
+  <script>
+  (function () {
+    var box = document.getElementById('latest-posts-list'), sec = document.getElementById('latest-posts');
+    function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+    fetch('/api/posts?limit=3').then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
+      if (!rows.length) return;
+      box.innerHTML = rows.map(function (p) {
+        return '<a class="folder svc" href="/blog/' + encodeURIComponent(p.slug) + '/"><h3>' + esc(p.title) + '</h3><p>' + esc(p.summary || '') + '</p></a>';
+      }).join('');
+      sec.hidden = false;
+    }).catch(function () {});
+  })();
+  </script>
 </main>
 
 <footer>
   <div class="wrap">
     <span class="logo">Zenflorix<span class="dot">.</span></span>
-    <span>© 2026 Zenflorix · <a href="/dich-vu/">Dịch vụ</a> · <a href="/quy-trinh/">Quy trình</a> · <a href="/hoi-dap/">Hỏi đáp</a> · <a href="/lien-he/">Liên hệ</a> · <a href="/chinh-sach-quyen-rieng-tu/">Quyền riêng tư</a> · <a href="/dieu-khoan-dich-vu/">Điều khoản</a> · <a href="/xoa-du-lieu/">Xóa dữ liệu</a></span>
+    <span>© 2026 Zenflorix · <a href="/dich-vu/">Dịch vụ</a> · <a href="/quy-trinh/">Quy trình</a> · <a href="/blog/">Blog</a> · <a href="/hoi-dap/">Hỏi đáp</a> · <a href="/lien-he/">Liên hệ</a> · <a href="/chinh-sach-quyen-rieng-tu/">Quyền riêng tư</a> · <a href="/dieu-khoan-dich-vu/">Điều khoản</a> · <a href="/xoa-du-lieu/">Xóa dữ liệu</a></span>
   </div>
 </footer>
 </body>
