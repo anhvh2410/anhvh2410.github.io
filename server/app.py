@@ -41,7 +41,7 @@ IMG_URL = re.compile(r"^(/uploads/[A-Za-z0-9._-]+|https://[^\s\"'<>]+)$")
 STATIC_EXT = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "application/javascript; charset=utf-8",
   ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".svg": "image/svg+xml", ".webp": "image/webp",
   ".ico": "image/x-icon", ".txt": "text/plain; charset=utf-8", ".woff2": "font/woff2"}
-STATIC_PAGES = ["/", "/dich-vu/", "/quy-trinh/", "/hoi-dap/", "/lien-he/", "/blog/", "/chinh-sach-quyen-rieng-tu/", "/dieu-khoan-dich-vu/", "/xoa-du-lieu/"]
+STATIC_PAGES = ["/", "/dich-vu/", "/he-thong-fnb/", "/quy-trinh/", "/hoi-dap/", "/lien-he/", "/blog/", "/chinh-sach-quyen-rieng-tu/", "/dieu-khoan-dich-vu/", "/xoa-du-lieu/"]
 LEAD_STATUS = {"new", "contacted", "quoted", "won", "lost", "spam"}
 SETTING_KEYS = {"banner", "banner_link", "phone", "email"}  # whitelist the agent may edit
 _rate = {}
