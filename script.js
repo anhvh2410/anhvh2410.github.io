@@ -18,7 +18,7 @@ document.getElementById('brief').addEventListener('submit', function (e) {
   var body = 'Tên: ' + name + '\nZalo/điện thoại: ' + phone + '\nCần làm: ' + f('f-type') + '\nNgân sách: ' + f('f-budget') + '\n\nMô tả quy trình:\n' + f('f-idea');
   var fallback = function () {
     msg.textContent = 'Cảm ơn ' + name + '! Ứng dụng email của bạn sẽ mở với nội dung đã điền, bạn bấm Gửi để hoàn tất. Hoặc gọi/nhắn Zalo 0989 986 590.';
-    window.location.href = 'mailto:zenflorix@gmail.com?subject=' + encodeURIComponent('Yêu cầu báo giá từ ' + name) + '&body=' + encodeURIComponent(body);
+    window.location.href = 'mailto:info@zenflorix.com?subject=' + encodeURIComponent('Yêu cầu báo giá từ ' + name) + '&body=' + encodeURIComponent(body);
   };
   msg.textContent = 'Đang gửi...';
   fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, phone: phone, kind: f('f-type'), budget: f('f-budget'), message: f('f-idea'), website: '' }) })
